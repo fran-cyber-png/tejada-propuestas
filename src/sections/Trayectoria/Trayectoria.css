@@ -1,0 +1,445 @@
+/* ===========================================================================
+   Trayectoria — Mobile First
+   Color de sección: rojo de marca (#c51f25). Base: móvil 1 columna.
+   =========================================================================== */
+.trayectoria {
+  --tr-red: #c51f25;
+  --tr-node: 48px;
+
+  /* Trayectoria es siempre clara: fijamos los colores localmente para que
+     no se inviertan con el dark mode del sistema. */
+  --bg: #ffffff;
+  --text-h: #2e3135;
+  --text: #6b6375;
+  --border: #d9dee2;
+  --social-bg: #eef1f4;
+
+  background: #f3f5f6;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 48px 20px 56px;
+  text-align: left;
+}
+
+.trayectoria__inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* --- Encabezado --- */
+.trayectoria__head {
+  margin-bottom: 20px;
+}
+
+.trayectoria__title {
+  font-family: 'Montserrat', var(--heading);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: #2e3135;
+  text-transform: capitalize;
+  margin: 0;
+}
+
+.trayectoria__title-bar {
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 12px 0 16px;
+  background: var(--tr-red);
+  border-radius: 2px;
+}
+
+.trayectoria__subtitle {
+  font-size: 16px;
+  color: var(--text);
+  margin: 0;
+}
+
+.trayectoria__divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* --- Escenario: imagen + detalle del hito activo --- */
+.trayectoria__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trayectoria__media {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--social-bg);
+}
+
+.trayectoria__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trayectoria__period {
+  font-family: 'Montserrat', var(--heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #2e3135;
+  margin: 0 0 4px;
+}
+
+.trayectoria__role {
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+  color: var(--tr-red);
+  margin: 0 0 14px;
+}
+
+.trayectoria__description {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0;
+  max-width: 48ch;
+}
+
+/* Slide-up al cambiar de hito (re-disparado por key={active} en el JSX).
+   La imagen entra primero; los textos en cascada (period → role → description). */
+@keyframes trayectoria-swap {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trayectoria__media img,
+.trayectoria__swap {
+  animation: trayectoria-swap 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trayectoria__role.trayectoria__swap {
+  animation-delay: 60ms;
+}
+
+.trayectoria__description.trayectoria__swap {
+  animation-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trayectoria__media img,
+  .trayectoria__swap {
+    animation: none;
+  }
+}
+
+/* --- Flechas de navegación --- */
+.trayectoria__nav {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.trayectoria__arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.trayectoria__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.trayectoria__arrow:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.trayectoria__arrow--primary {
+  background: var(--tr-red);
+  border-color: var(--tr-red);
+  color: #fff;
+}
+
+.trayectoria__arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Línea de tiempo (scroll horizontal en móvil) --- */
+.trayectoria__timeline {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 40px;
+  padding: 4px 4px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.trayectoria__timeline::-webkit-scrollbar {
+  display: none;
+}
+
+/* línea conectora detrás de los nodos */
+.trayectoria__timeline::before {
+  content: '';
+  position: absolute;
+  top: calc(4px + var(--tr-node) / 2);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.trayectoria__node {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  scroll-snap-align: center;
+}
+
+.trayectoria__node-dot {
+  display: grid;
+  place-items: center;
+  width: var(--tr-node);
+  height: var(--tr-node);
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.trayectoria__node-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.trayectoria__node-period {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-h);
+  line-height: 1.2;
+}
+
+.trayectoria__node-role {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  text-transform: uppercase;
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* estado activo */
+.trayectoria__node.is-active .trayectoria__node-dot {
+  background: var(--tr-red);
+  border-color: var(--tr-red);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.trayectoria__node.is-active .trayectoria__node-period {
+  color: var(--tr-red);
+}
+
+.trayectoria__node:hover .trayectoria__node-dot {
+  border-color: var(--tr-red);
+}
+
+/* ===========================================================================
+   Desktop / Tablet — 2 columnas
+   =========================================================================== */
+@media (min-width: 900px) {
+  .trayectoria {
+    --tr-node: 56px;
+    min-height: 1080px;
+    padding: 104px 0 58px;
+  }
+
+  .trayectoria__inner {
+    max-width: 1640px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 770px 1fr;
+    /* La fila 'detail' es elástica (1fr) y absorbe el alto sobrante de la
+       imagen (552px fija) que abarca head+divider+detail. Así head y divider
+       quedan fijas y el bloque de detalle —textos y flechas— no se desplaza
+       entre hitos según el largo del texto. */
+    grid-template-rows: auto auto 1fr auto;
+    align-items: start;
+    column-gap: 75px;
+    grid-template-areas:
+      'media head'
+      'media divider'
+      'media detail'
+      'timeline timeline';
+  }
+
+  .trayectoria__head {
+    grid-area: head;
+    width: 710px;
+    margin-bottom: 24px;
+  }
+
+  .trayectoria__title {
+    font-size: 85px;
+    line-height: 103px;
+    text-transform: uppercase;
+  }
+
+  .trayectoria__title-bar {
+    width: 76px;
+    height: 8px;
+    margin: 16px 0 20px 0;
+    border-radius: 0;
+  }
+
+  .trayectoria__subtitle {
+    font-size: 22px;
+    line-height: 35px;
+    max-width: 710px;
+  }
+
+  .trayectoria__divider {
+    grid-area: divider;
+    width: 798px;
+    margin: 0 0 52px;
+  }
+
+  .trayectoria__stage {
+    display: contents;
+  }
+
+  .trayectoria__media {
+    grid-area: media;
+    flex: 0 0 770px;
+    width: 770px;
+    height: 552px;
+    aspect-ratio: auto;
+    border-radius: 8px;
+  }
+
+  .trayectoria__detail {
+    grid-area: detail;
+    flex: 1;
+    position: relative;
+    padding-top: 0;
+  }
+
+  .trayectoria__period {
+    font-size: 29px;
+    line-height: 35px;
+    margin-bottom: 0;
+  }
+
+  .trayectoria__role {
+    font-size: 38px;
+    line-height: 49px;
+    margin-bottom: 17px;
+  }
+
+  .trayectoria__description {
+    font-size: 18px;
+    line-height: 32px;
+    color: #2e3135;
+    max-width: 468px;
+  }
+
+  /* flechas alineadas a la derecha del detalle, como en el diseño */
+  .trayectoria__nav {
+    position: absolute;
+    top: 86px;
+    right: 0;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 0;
+  }
+
+  .trayectoria__arrow {
+    width: 62px;
+    height: 62px;
+  }
+
+  .trayectoria__detail {
+    padding-right: 90px;
+  }
+
+  /* la línea de tiempo deja de hacer scroll y reparte los 8 nodos */
+  .trayectoria__timeline {
+    grid-area: timeline;
+    margin-top: 80px;
+    overflow: visible;
+    gap: 0;
+    padding: 0;
+  }
+
+  .trayectoria__timeline::before {
+    top: 32px;
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  .trayectoria__node {
+    flex: 1 1 0;
+    width: auto;
+    gap: 18px;
+  }
+
+  .trayectoria__node-dot {
+    width: 64px;
+    height: 64px;
+  }
+
+  .trayectoria__node-period {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .trayectoria__node-role {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: pre-line;
+  }
+}

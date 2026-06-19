@@ -1,0 +1,158 @@
+.bloglista {
+  background: #ffffff;
+  padding: 72px 0 80px;
+}
+
+.bloglista__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* --- Encabezado --- */
+.bloglista__head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.bloglista__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: #1a2340;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.bloglista__subtitle {
+  font-size: 17px;
+  color: #6b6375;
+  margin: 0 auto;
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+/* --- Grid 3 columnas --- */
+.bloglista__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* --- Tarjeta --- */
+.bloglista__card {
+  border: 1px solid #e4e8ec;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.bloglista__card-img {
+  width: 100%;
+  height: 240px;
+  background-color: #c51f25;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.bloglista__card-content {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* --- Meta --- */
+.bloglista__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #2e3135;
+  margin: 0;
+}
+
+.bloglista__meta svg {
+  color: #c51f25;
+  flex-shrink: 0;
+}
+
+/* --- Título --- */
+.bloglista__card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #1a2340;
+  margin: 0;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.bloglista__card-title strong {
+  font-weight: 700;
+}
+
+/* --- Ver más --- */
+.bloglista__ver-mas {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c51f25;
+  border: 1.5px solid #c51f25;
+  padding: 7px 18px;
+  text-decoration: none;
+  border-radius: 2px;
+  width: fit-content;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.bloglista__ver-mas:hover {
+  background: #c51f25;
+  color: #fff;
+}
+
+/* --- Ver todos --- */
+.bloglista__footer {
+  text-align: center;
+}
+
+.bloglista__ver-todos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a2340;
+  border: 1.5px solid #1a2340;
+  padding: 14px 40px;
+  text-decoration: none;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.bloglista__ver-todos:hover {
+  background: #1a2340;
+  color: #fff;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .bloglista__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .bloglista__title {
+    font-size: 34px;
+  }
+}

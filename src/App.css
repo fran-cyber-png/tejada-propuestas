@@ -1,0 +1,4 @@
+/* Layout raíz — las secciones manejan su propio espaciado */
+main {
+  display: block;
+}

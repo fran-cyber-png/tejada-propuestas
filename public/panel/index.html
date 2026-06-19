@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel — Alberto Tejada</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Shell del panel de Bravo. El bundle UMD central lee window.__BRAVO__ y
+         monta la SPA del admin en #bravo-admin. Es un archivo estático (public/),
+         servido por nginx directo en /panel — NO pasa por el router del SPA.
+         Acá se ven/gestionan los Mensajes del formulario (contact_messages). -->
+    <div id="bravo-admin"></div>
+    <script>
+      window.__BRAVO__ = {
+        tenant: "tejada",
+        apiUrl: "https://bravo.goberna.us",
+        panelBundleUrl: "https://bravo.goberna.us/bravo-admin.umd.js",
+        articleUrlPattern: "https://albertotejada.pe/articulos/{slug}",
+        siteUrl: "https://albertotejada.pe"
+      };
+    </script>
+    <script src="https://bravo.goberna.us/bravo-admin.umd.js"></script>
+  </body>
+</html>

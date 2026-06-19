@@ -1,0 +1,13 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  align-self: flex-start;
+  margin-top: 19px;
+}
+
+.logo img {
+  height: 113px;
+  width: auto;
+  display: block;
+}

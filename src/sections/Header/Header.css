@@ -1,0 +1,112 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid transparent;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  transition:
+    box-shadow var(--t),
+    border-color var(--t),
+    background var(--t);
+}
+
+.header--scrolled {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  border-color: var(--border);
+}
+
+.header__inner {
+  height: var(--header-h);
+  max-width: 1640px;
+  padding-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  /* Corre el grupo de enlaces un poco hacia el centro (lo aleja del borde derecho) */
+  margin-right: clamp(20px, 3vw, 56px);
+}
+
+.header__menu {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+}
+
+.header__menu a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 37px;
+  color: var(--ink);
+  text-align: center;
+  text-transform: uppercase;
+  padding: 4px 0;
+  transition: color var(--t);
+}
+
+.header__menu a:hover {
+  color: #C61E22;
+}
+
+.header__burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--ink-strong);
+  padding: 10px 4px 4px;
+}
+
+/* --- Menú mobile --- */
+.header__mobile {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  transition: max-height 0.35s ease;
+}
+.header__mobile.is-open {
+  max-height: 420px;
+}
+.header__mobile ul {
+  padding: 12px 24px 24px;
+}
+.header__mobile li {
+  border-bottom: 1px solid var(--border);
+}
+.header__mobile li:last-child {
+  border-bottom: none;
+}
+.header__mobile a {
+  display: block;
+  padding: 16px 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .header__inner {
+    padding-inline: 20px;
+  }
+  .header .logo img {
+    height: 82px;
+  }
+  .header__nav {
+    display: none;
+  }
+  .header__burger {
+    display: inline-flex;
+  }
+  .header__mobile {
+    display: block;
+  }
+}

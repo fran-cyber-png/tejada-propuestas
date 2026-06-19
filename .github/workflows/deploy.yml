@@ -1,0 +1,47 @@
+name: Deploy
+
+# Deploy de tejada a vps2 (albertotejada.pe), INLINE. El runner (vps2-tejada-runner) corre EN vps2,
+# así que el rsync al docroot es LOCAL (sin red). CI (ci.yml) ya valida lint+build en el PR; acá solo
+# se hace el build del merge commit + rsync. Optimizado para self-hosted: node_modules persiste entre
+# runs (checkout clean:false) + npm install --prefer-offline incremental (sin red, sin cache de Actions).
+#
+# Reemplaza el deploy a GitHub Pages: producción es vps2 (dominio raíz albertotejada.pe). El build
+# NO setea GITHUB_PAGES, así que vite usa base '/' (raíz), no '/tejada-web/'.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-tejada
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, tejada]   # runner vps2-tejada-runner (corre EN vps2)
+    timeout-minutes: 15
+    steps:
+      # clean:false -> preserva node_modules/ del run anterior en el runner (deploy mas rapido)
+      - uses: actions/checkout@v5
+        with:
+          clean: false
+
+      # Node 22 (misma versión que CI). A propósito SIN `cache: npm`: ver nota de arriba.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          npm install --prefer-offline --no-audit --no-fund   # incremental sobre node_modules persistido (sin red); CI ya valido con npm ci
+          npm run build                                        # base '/' por default (dominio raíz)
+
+      - name: Guard dist + rsync local al docroot
+        run: |
+          set -euo pipefail
+          DOCROOT=/srv/nexus-containers/tejada/public
+          # GUARD: rsync --delete con dist/ vacío borraría el sitio. Abortar si no hay archivos.
+          [ -n "$(find dist -mindepth 1 -type f -print -quit)" ] || { echo "::error::dist/ vacío -> abort (no se toca el docroot)"; exit 1; }
+          sudo rsync -rl --delete --chmod=D755,F644 dist/ "$DOCROOT/"
+          echo "deploy OK -> $DOCROOT"

@@ -1,0 +1,256 @@
+/* ===========================================================
+   Propuestas — sección de fondo oscuro fijo (siempre dark).
+   Mobile first: una columna. Desktop (>=900px): 2 columnas.
+   Colores locales (no dependen de variables globales que
+   cambian con dark/light mode).
+   =========================================================== */
+
+.propuestas {
+  --p-bg: #1e2024;
+  --p-bg-soft: #26282d;
+  --p-red: #c51f25;
+  --p-text: #f3f4f6;
+  --p-muted: #a7adb6;
+  --p-faint: #565b63;
+  --p-divider: rgba(255, 255, 255, 0.08);
+
+  background: var(--p-bg);
+  color: var(--p-text);
+  text-align: left;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.propuestas__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Imagen (mobile: arriba, full width) ---------- */
+.propuestas__media {
+  width: 100%;
+}
+
+.propuestas__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* ---------- Contenido ---------- */
+.propuestas__content {
+  padding: 40px 24px 56px;
+}
+
+.propuestas__title {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--p-text);
+  margin: 0;
+}
+
+.propuestas__rule {
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--p-red);
+  margin: 14px 0 28px;
+}
+
+/* ---------- Acordeón ---------- */
+.propuestas__accordion {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.propuestas__item {
+  position: relative;
+  border-bottom: 1px solid var(--p-divider);
+  border-radius: 10px;
+  transition: background 0.25s ease;
+}
+
+.propuestas__item--open {
+  background: var(--p-bg-soft);
+  border-bottom-color: transparent;
+}
+
+/* acento rojo vertical cuando está abierto */
+.propuestas__item--open::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--p-red);
+}
+
+.propuestas__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 14px;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.propuestas__num {
+  flex: 0 0 auto;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-faint);
+  transition: color 0.25s ease;
+  min-width: 34px;
+}
+
+.propuestas__item--open .propuestas__num {
+  color: var(--p-red);
+}
+
+.propuestas__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.propuestas__name {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--p-text);
+}
+
+.propuestas__lead {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--p-muted);
+}
+
+/* ---------- Botón toggle ---------- */
+.propuestas__toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--p-muted);
+}
+
+.propuestas__toggle-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--p-red);
+  color: #fff;
+}
+
+/* ---------- Panel ---------- */
+.propuestas__panel {
+  padding: 0 14px 18px 64px;
+}
+
+.propuestas__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--p-muted);
+  max-width: 52ch;
+}
+
+/* ===========================================================
+   Desktop: 2 columnas (imagen izquierda altura completa)
+   =========================================================== */
+@media (min-width: 900px) {
+  .propuestas__inner {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 600px;
+  }
+
+  .propuestas__media {
+    flex: 0 0 45%;
+    max-width: 45%;
+  }
+
+  .propuestas__img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .propuestas__content {
+    flex: 1 1 auto;
+    padding: 64px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .propuestas__title {
+    font-size: 44px;
+  }
+
+  .propuestas__rule {
+    margin-bottom: 32px;
+  }
+
+  .propuestas__num {
+    font-size: 26px;
+    min-width: 40px;
+  }
+
+  .propuestas__name {
+    font-size: 19px;
+  }
+
+  .propuestas__lead {
+    font-size: 14px;
+  }
+
+  .propuestas__panel {
+    padding-left: 70px;
+  }
+
+  .propuestas__desc {
+    font-size: 15px;
+  }
+}
+
+/* Accesibilidad: foco visible para teclado */
+.propuestas__header:focus-visible {
+  outline: 2px solid var(--p-red);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .propuestas__item,
+  .propuestas__num {
+    transition: none;
+  }
+}

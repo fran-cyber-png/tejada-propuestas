@@ -1,0 +1,316 @@
+/* ===========================================================
+   Mi Agenda — "Agenda Metropolitana"
+   Mobile first. Fondo claro fijo (el diseño de referencia es
+   siempre claro/blanco, incluso en modo oscuro del sistema).
+   =========================================================== */
+
+.agenda {
+  --agenda-red: #c51f25;
+  --agenda-dark: #2e3135;
+  --agenda-muted: #6b7077;
+
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: 56px 20px;
+  background: #ffffff;
+  text-align: left;
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.agenda__inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Encabezado ---------- */
+.agenda__header {
+  margin-bottom: 28px;
+}
+
+.agenda__title {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+}
+
+.agenda__title-top {
+  color: var(--agenda-red);
+  font-size: clamp(28px, 9vw, 50px);
+}
+
+.agenda__title-bottom {
+  color: var(--agenda-dark);
+  font-size: clamp(34px, 12vw, 85px);
+}
+
+.agenda__rule {
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: var(--agenda-red);
+}
+
+/* ---------- Grid (mobile = 1 columna) ---------- */
+.agenda__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* ---------- Tarjeta destacada ---------- */
+.agenda__feature {
+  position: relative;
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #d9dadd;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45);
+}
+
+.agenda__feature-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.agenda__feature::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.45) 38%,
+    rgba(0, 0, 0, 0) 68%
+  );
+}
+
+.agenda__feature-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  padding: 22px 22px 24px;
+  color: #fff;
+}
+
+.agenda__meta {
+  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.agenda__dot {
+  color: var(--agenda-red);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.agenda__feature-title {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 6vw, 28px);
+  line-height: 1.15;
+  color: #fff;
+  white-space: pre-line;
+}
+
+/* Capa de enlace que cubre toda la tarjeta */
+.agenda__feature-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.agenda__feature:focus-within {
+  outline: 3px solid var(--agenda-red);
+  outline-offset: 3px;
+}
+
+.agenda__feature-link:focus {
+  outline: none;
+}
+
+/* ---------- Lista de notas ---------- */
+.agenda__notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.agenda__note {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-bottom: 1px solid #ececed;
+}
+
+.agenda__note:first-child {
+  padding-top: 4px;
+}
+
+.agenda__note:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.agenda__note-thumb {
+  flex: 0 0 auto;
+  width: 104px;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e8e8ea;
+}
+
+.agenda__note-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.agenda__note-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.agenda__note-cat {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--agenda-red);
+}
+
+.agenda__note-title {
+  margin: 0 0 9px;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.28;
+  color: var(--agenda-dark);
+  white-space: pre-line;
+}
+
+.agenda__note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--agenda-red);
+  text-decoration: none;
+}
+
+.agenda__note-link:hover {
+  text-decoration: underline;
+}
+
+.agenda__chevron {
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.agenda__note-link:hover .agenda__chevron {
+  transform: translateX(3px);
+}
+
+/* ===========================================================
+   Tablet pequeña: miniaturas un poco más grandes
+   =========================================================== */
+@media (min-width: 600px) {
+  .agenda {
+    padding: 72px 32px;
+  }
+
+  .agenda__note-thumb {
+    width: 128px;
+  }
+
+  .agenda__note-title {
+    font-size: 17px;
+  }
+}
+
+/* ===========================================================
+   Desktop: 2 columnas (destacada ~57% / notas ~43%)
+   =========================================================== */
+@media (min-width: 900px) {
+  .agenda {
+    padding: 88px 40px;
+  }
+
+  .agenda__header {
+    margin-bottom: 36px;
+  }
+
+  .agenda__grid {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .agenda__feature {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 625px;
+  }
+
+  .agenda__notes {
+    justify-content: space-between;
+  }
+
+  .agenda__note {
+    padding: 20px 0;
+  }
+
+  .agenda__note-thumb {
+    width: 116px;
+  }
+
+  .agenda__note-title {
+    font-size: 18px;
+  }
+}
+
+/* ===========================================================
+   El diseño de referencia es SIEMPRE claro. Forzamos colores
+   legibles aunque el sistema esté en modo oscuro.
+   =========================================================== */
+@media (prefers-color-scheme: dark) {
+  .agenda {
+    background: #ffffff;
+    color: var(--agenda-dark);
+  }
+}

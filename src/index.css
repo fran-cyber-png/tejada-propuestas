@@ -1,0 +1,202 @@
+/* ============================================================
+   Tejada Web — Design System base (tokens + reset + tipografía)
+   Fuente de verdad: Adobe XD (ver docs/superpowers/specs)
+   ============================================================ */
+
+:root {
+  /* --- Color --- */
+  --red: #c51f25;
+  --red-2: #c61e22;
+  --red-dark: #a3171c;
+  --red-tint: #f6e9ea;
+
+  --ink: #2e3135; /* texto principal sobre claro */
+  --ink-strong: #1b1f28; /* titulares / fondos oscuros */
+  --black: #222428;
+
+  --white: #ffffff;
+  --bg: #ffffff;
+  --bg-muted: #f3f5f6; /* secciones claras alternas */
+  --dark: #1b1f28; /* fondo de secciones oscuras */
+  --dark-2: #21262c;
+
+  --slate: #454a50; /* texto secundario */
+  --muted: #777777; /* texto terciario */
+  --muted-light: #b4bdc7; /* texto sobre oscuro */
+  --border: #e6e5e5;
+  --accent: #7dbdeb; /* celeste de acento */
+
+  /* --- Tipografía --- */
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+
+  /* --- Layout --- */
+  --container: 1240px;
+  --header-h: 100px;
+
+  /* --- Radios --- */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  /* --- Sombras --- */
+  --shadow-sm: 0 4px 12px rgba(27, 31, 40, 0.08);
+  --shadow: 0 18px 40px rgba(27, 31, 40, 0.12);
+
+  /* --- Transiciones --- */
+  --t: 0.25s ease;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Anular el centrado del template de Vite */
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* --- Tipografía base --- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--ink-strong);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+/* secciones con id: offset para el header sticky */
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+/* --- Utilidades compartidas --- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 96px);
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  SCROLL REVEAL — entrada por componente (declarativo por atributos) */
+/*    data-reveal="up|down|left|right"   dirección de entrada          */
+/*    data-reveal-delay="120"            delay en ms (stagger manual)   */
+/*    data-reveal-group="80"             auto-stagger de hijos (paso ms)*/
+/*  El gate `.reveal-ready` lo agrega el JS → sin JS nada queda oculto. */
+/*  Sutil: 24px · 600ms · ease-out. Solo opacity + transform (GPU).    */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-ready [data-reveal='up'] {
+    transform: translate3d(0, 24px, 0);
+  }
+  .reveal-ready [data-reveal='down'] {
+    transform: translate3d(0, -24px, 0);
+  }
+  .reveal-ready [data-reveal='left'] {
+    transform: translate3d(-24px, 0, 0);
+  }
+  .reveal-ready [data-reveal='right'] {
+    transform: translate3d(24px, 0, 0);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
